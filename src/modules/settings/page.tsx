@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import apiClient from '@/shared/lib/api-client';
 import { toast } from 'sonner';
 import { WhatsappLink } from './WhatsappLink';
+import { PayoutDetails } from './PayoutDetails';
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -59,6 +60,13 @@ export default function SettingsPage() {
           <WhatsappLink
             linkedPhone={profile?.whatsappPhone}
             onLinked={(whatsappPhone) => setProfile((p: any) => ({ ...p, whatsappPhone }))}
+          />
+        )}
+
+        {!isLoading && (
+          <PayoutDetails
+            payout={profile ?? {}}
+            onSaved={(payout) => setProfile((p: Record<string, unknown>) => ({ ...p, ...payout }))}
           />
         )}
 

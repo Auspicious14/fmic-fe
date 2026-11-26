@@ -147,7 +147,7 @@ export default function LandingPage() {
       <footer className={styles.footer}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/ledga-logo-light.svg" alt="Ledga" width={110} height={27} />
-        <p>© {new Date().getFullYear()} Ledga. Built in Lagos.</p>
+        <p>© {new Date().getFullYear()} Ledga Technologies. Built in Lagos.</p>
       </footer>
     </div>
   );
